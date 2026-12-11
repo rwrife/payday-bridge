@@ -47,7 +47,7 @@ No generic expense tracker, receipt splitting or long-term forecasting. The lazi
 - M4 (Issue #4): Native worksheet editor, timeline, funding controls, paid/undo and what-if plan comparison.
 - M5 (Issue #5): `PaydayWorkspaceLayout` composes timeline and funding/draft controls in one scrollable iPhone list; selecting a dated occurrence reveals controls without losing draft mode. AX5 Dynamic Type and orientation continuity are covered by native XCUITest. Bill labels state unknown amounts, expected vs confirmed income, and coverage warning reasons in words; primary actions have 44pt minimum targets. See manual VoiceOver gap below.
 - M6 (Issue #6): Bounded JSON backup/restore (`WorksheetBackupPreview`), recovery snapshot preservation, transactional restore, and RFC 4180 CSV export with formula neutralization (`'=...`). Sensitive data preview precedes every export share; no cloud accounts or network.
-- M7: Generated App Store icon, listing reconciliation and proven release Action remain upcoming; see PLAN.md.
+- M7: App Store listing reflects the implemented features; generated icon and proven release Action remain upcoming; see PLAN.md.
 
 ## Accessibility acceptance gap
 XCUITest checks the accessibility element tree, human-readable warnings, large-text touch targets, selection/draft continuity, and orientation reflow on a simulator. It does not speak VoiceOver output, validate rotor order, or exercise gestures with VoiceOver enabled. A physical iPhone VoiceOver pass across bills, funding picker, warning reasons, and what-if controls remains required before accessibility sign-off. No Duo hardware/fold SDK validation exists; planned split will re-host `PaydayWorkspaceLayout` timeline on one display and controls on the other using the shared `PaydayWorkspaceSelection` state. Standard single-screen iPhone is the only shipping layout. Native iPad support stays disabled.
@@ -66,7 +66,7 @@ Coverage starts on or after the cash snapshot. **Conservative civil-date rule: o
   `xcodebuild -project PaydayBridge.xcodeproj -scheme PaydayBridge -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' build`
 
 ## Store and distribution contract
-`AppStore/description.txt` is pre-release copy; reconcile it with implemented features before release. Generate real `AppStore/icon.png` after the skeleton exists using the requested `hermes-image-gen` model and the exact issue #7 brief; verify opaque square edge-to-edge artwork and Xcode asset wiring. No placeholder icon or silent model substitution.
+`AppStore/description.txt` is pre-release copy reflecting the implemented features; review it again before release. Generate real `AppStore/icon.png` after the skeleton exists using the requested `hermes-image-gen` model and the exact issue #7 brief; verify opaque square edge-to-edge artwork and Xcode asset wiring. No placeholder icon or silent model substitution.
 
 Issue #7 must implement `.github/workflows/release.yml` by porting the proven rwrife/cook-console publish template: `v*` tag or manual dispatch, macos-26, exact Xcode/iOS 26+ checks, mode-600 ASC key, signed IPA archive/export, TestFlight upload, processing wait and GitHub release. Secrets configured by name: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `ASC_TEAM_ID`; never log values. Registration of the bundle ID does not establish an app record, signing readiness or store approval. Require real run URL, archive metadata and processed build evidence before claiming distribution.
 

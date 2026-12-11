@@ -9,6 +9,7 @@ __pycache__/
 .build/
 build/
 .swiftpm/
+.worktrees/
 
 # Generated reports and local data
 coverage/
