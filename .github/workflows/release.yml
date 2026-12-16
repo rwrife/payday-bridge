@@ -1,0 +1,40 @@
+name: Release (TestFlight)
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - scripts/asc_jwt.rb
+      - AppStore/icon.png
+      - PaydayBridge/Assets.xcassets/AppIcon.appiconset/**
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    name: Verify unsigned iPhone archive
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select pinned Xcode
+        run: |
+          set -euo pipefail
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app" ] || continue
+            candidate="$app/Contents/Developer"
+            if [ "$(DEVELOPER_DIR="$candidate" xcodebuild -version)" = $'Xcode 26.0.1\nBuild version 17A400' ]; then
+              printf 'DEVELOPER_DIR=%s\n' "$candidate" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "::error::Required Xcode 26.0.1 (17A400) is unavailable."
+          exit 1
+      - name: Archive for iPhone without signing
+        run: |
+          set -euo pipefail
+          [ "$(xcrun --sdk iphoneos --show-sdk-version)" = "26.0" ]
+          xcodebuild archive -project PaydayBridge.xcodeproj -scheme PaydayBridge \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/PaydayBridge.xcarchive" CODE_SIGNING_ALLOWED=NO
